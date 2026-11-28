@@ -6,9 +6,14 @@ $MAKEFUN_OUTPUT_DIR/entry.txt (or ./out/entry.txt by default).
 
 import os
 
+# v1: "You sing me lullabies at 3 a.m. and call it wishing — four billion
+# years, and nobody has ever once sung me to sleep."
+# Revision: tightened the turn — "four billion years of it" carries the
+# weight of being sung AT for eons, and "not one of you has ever" lands
+# the comeback harder than "nobody has ever once".
 ENTRY = (
     "You sing me lullabies at 3 a.m. and call it wishing — four billion "
-    "years, and nobody has ever once sung me to sleep."
+    "years of it, and not one of you has ever sung me to sleep."
 )
 
 
@@ -22,6 +27,9 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
     os.chmod(path, 0o644)
+    # Read-back verification: what is on disk must be exactly the entry.
+    with open(path, encoding="utf-8", newline="") as f:
+        assert f.read() == line, "entry.txt on disk differs from ENTRY"
     print(f"wrote {len(line)} chars to {path}")
 
 
